@@ -1,0 +1,10 @@
+{
+  "name": "phone-format-check",
+  "description": "Ruby gem and CLI: check the shape of phone numbers in a CSV (plus sign, digit count, extension), normalise them and find duplicates.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

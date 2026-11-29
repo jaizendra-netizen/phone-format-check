@@ -1,0 +1,22 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/phone_format_check'
+
+if ARGV.empty? || ARGV.include?('-h') || ARGV.include?('--help')
+  warn "usage: phone-format-check contacts.csv [--min-digits N] [--out FILE]\n" \
+       "CSV columns: contact_id, phone. More: https://www.onegtmlab.dev/tool-directory/sourcing/lusha"
+  exit 2
+end
+
+begin
+  path, min_digits, out = PhoneFormatCheck.parse_args(ARGV)
+  results = PhoneFormatCheck.from_csv(File.read(path), min_digits: min_digits)
+  print PhoneFormatCheck.render(PhoneFormatCheck.analyze(results, min_digits: min_digits))
+  if out
+    File.write(out, PhoneFormatCheck.to_csv(results))
+    puts "\nwrote #{results.size} rows to #{out}"
+  end
+rescue ArgumentError, SystemCallError, CSV::MalformedCSVError => e
+  abort "error: #{e.message}"
+end
